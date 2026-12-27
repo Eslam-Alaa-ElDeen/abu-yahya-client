@@ -9,7 +9,8 @@ import { api } from '../lib/api'
 import { compact, plural } from '../lib/format'
 import { prepareImage } from '../lib/images'
 import { qc, useFollowState, useMe, useProfile } from '../lib/people'
-import { uniq, useUserPosts } from '../lib/posts'
+import { uniq, useMyPosts, useUserPosts } from '../lib/posts'
+import { myId } from '../lib/session'
 import { Empty, Failed, Spinner, useTitle, useUi } from '../ui/kit'
 import { Avatar, personName, PersonRow } from '../ui/Person'
 
@@ -20,7 +21,7 @@ export function ProfilePage() {
 
 function Profile({ id }: { id: string }) {
   const { lang, t } = useI18n()
-  const me = useMe().data, q = useProfile(id), p = q.data, mine = me?.user._id === id
+  const me = useMe().data, q = useProfile(id), p = q.data, mine = (me?.user._id ?? myId()) === id
   const follow = useFollowState(id, me, p), friend = me?.friends.some((f) => f._id === id)
   useTitle(p ? personName(p, t) : t.people.profileFallback)
   if (q.isLoading) return <div className="card skeleton profile-sk" />
@@ -50,13 +51,16 @@ function Profile({ id }: { id: string }) {
 
 function UserPosts({ id, mine }: { id: string; mine: boolean }) {
   const { t } = useI18n()
-  const q = useUserPosts(id, true), list = uniq(q.data?.pages)
+  const myQ = useMyPosts(mine)
+  const userQ = useUserPosts(id, !mine)
+  const q = mine ? myQ : userQ, list = uniq(q.data?.pages)
   if (q.isLoading) return <Spinner />
   if (q.error && !list.length) return <Failed error={q.error} retry={() => q.refetch()} />
   return (
     <>
       {list.map((p) => <PostCard key={p._id} post={p} />)}
-      {q.hasNextPage ? <button className="btn ghost center-btn" disabled={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>{q.isFetchingNextPage ? t.people.searchingPosts : t.people.olderPosts}</button>
+      {q.isFetchNextPageError ? <Failed error={q.error} retry={() => q.fetchNextPage()} />
+        : q.hasNextPage ? <button className="btn ghost center-btn" disabled={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>{q.isFetchingNextPage ? (mine ? `${t.common.loading}…` : t.people.searchingPosts) : t.people.olderPosts}</button>
         : !list.length && <Empty icon={<Newspaper size={26} />} title={mine ? t.people.noOwnPosts : t.people.noVisiblePosts}>{mine && <Link className="btn" to="/">{t.people.writePost}</Link>}</Empty>}
     </>
   )

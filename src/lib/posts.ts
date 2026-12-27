@@ -14,6 +14,13 @@ export const useFeed = (search = '', enabled = true) => useInfiniteQuery({
   getNextPageParam: nextPage,
 })
 
+export const useMyPosts = (enabled = true) => useInfiniteQuery({
+  queryKey: ['posts', 'my'], enabled, initialPageParam: 1,
+  queryFn: ({ pageParam, signal }) =>
+    api<Paged<Post>>('GET', '/post/myPosts', { query: { page: pageParam, limit: 10 }, signal }).then((r) => r.data),
+  getNextPageParam: nextPage,
+})
+
 /* مفيش endpoint لمنشورات شخص واحد. بنمشي في القايمة العامة على دفعات ونقف أول ما نلاقي كفاية */
 type Scan = { data: Post[]; next?: number }
 export const useUserPosts = (uid: string, enabled: boolean) => useInfiniteQuery({
