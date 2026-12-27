@@ -1,0 +1,38 @@
+/* Dubai: لو الخط متسطب على الجهاز (بييجي مع Office) بيتستخدم، وإلا بيدوّر في public/fonts */
+@font-face { font-family: 'Dubai Web'; font-weight: 400; font-display: swap; src: local('Dubai'), local('Dubai Regular'), url('/fonts/Dubai-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Dubai Web'; font-weight: 500; font-display: swap; src: local('Dubai Medium'), url('/fonts/Dubai-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Dubai Web'; font-weight: 700; font-display: swap; src: local('Dubai Bold'), url('/fonts/Dubai-Bold.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light;
+  --bg: #f3f4f9; --surface: #ffffff; --sunken: #eceef5; --line: #dce0ea; --line-strong: #c3c9d8;
+  --ink: #161b2c; --ink-2: #4a5369; --ink-3: #656e84;
+  --danger: #b8263c; --danger-soft: #fbe9ec;
+  --love: #cf2f5c; --happy: #a86a00; --sad: #2f6fb0;
+  --primary-ink: color-mix(in oklab, var(--primary) 82%, black);
+  --primary-soft: color-mix(in oklab, var(--primary) 11%, var(--surface));
+  --shadow: 0 1px 2px rgb(22 27 44 / .05), 0 12px 32px -18px rgb(22 27 44 / .28);
+  --primary-fill: color-mix(in srgb, var(--primary) 91%, black);
+  --r-s: 8px; --r-m: 12px; --r-l: 18px;
+  --font: 'Noto Sans Arabic Variable', system-ui, sans-serif;
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #0d1420; --surface: #172131; --sunken: #111b2b; --line: #26344a; --line-strong: #3a4a63;
+  --ink: #eff3f9; --ink-2: #b4bfd0; --ink-3: #8d99ad;
+  --danger: #ff8094; --danger-soft: #3a1c28;
+  --love: #ff7da0; --happy: #f2bd4b; --sad: #7fb8f0;
+  --primary-ink: color-mix(in oklab, var(--primary) 58%, white);
+  --primary-soft: color-mix(in oklab, var(--primary) 24%, var(--surface));
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 16px 40px -20px rgb(0 0 0 / .8);
+}
+/* نفس الخمس ألوان اللي في صورة لوحة الإعدادات. brand-a/b تدرّج اللوجو */
+:root, :root[data-color='purple'] { --primary: #7950d8; --brand-a: #5226ea; --brand-b: #b85cf6; --brand-deep: #1b1050; }
+:root[data-color='blue']   { --primary: #0075ff; --brand-a: #0056d6; --brand-b: #35a4ff; --brand-deep: #06224f; }
+:root[data-color='green']  { --primary: #14825d; --brand-a: #0b6b4a; --brand-b: #36bd8c; --brand-deep: #06301f; }
+:root[data-color='orange'] { --primary: #c45b0b; --brand-a: #b04702; --brand-b: #f5943f; --brand-deep: #3f1a04; }
+:root[data-color='pink']   { --primary: #c73670; --brand-a: #a91f58; --brand-b: #f26ea3; --brand-deep: #420c25; }
+
+:root[data-font='cairo']   { --font: 'Cairo Variable', system-ui, sans-serif; }
+:root[data-font='tajawal'] { --font: 'Tajawal', system-ui, sans-serif; }
+:root[data-font='dubai']   { --font: 'Dubai Web', 'Tajawal', system-ui, sans-serif; }
